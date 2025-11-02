@@ -1,0 +1,168 @@
+:root{
+  --accent:#0b73ff;
+  --bg:#f5f8ff;
+  --muted:#6b7280;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Arial;background:var(--bg);color:#1f2937}
+.center{max-width:420px;margin:40px auto;padding:20px;background:#fff;border-radius:10px;box-shadow:0 6px 18px rgba(13,19,32,0.06);text-align:center}
+.card{padding:50px}
+.small-info{font-size:13px;color:var(--muted);margin-bottom:10px}
+.form{display:flex;flex-direction:column;gap:8px}
+.form-inline{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.form-inline input, .form-inline select{padding:8px;border:1px solid #e6edf8;border-radius:6px;min-width:140px}
+input,select{padding:10px;border:1px solid #e6edf8;border-radius:6px}
+.btn{background:var(--accent);color:white;padding:8px 12px;border:none;border-radius:6px;cursor:pointer}
+.btn.small{padding:6px 8px;font-size:13px}
+.btn.primary{background:#0b73ff}
+.danger{background:#fff;border:1px solid #f5c6cb;color:#721c24;padding:8px}
+.divider{margin:12px 0;color:var(--muted)}
+.muted{color:var(--muted);font-size:13px}
+
+/* App layout */
+.app-grid{display:flex;min-height:80vh}
+.sidebar{width:220px;background:#fff;padding:16px;border-right:1px solid #eef2ff}
+.brand{font-weight:700;color:var(--accent);font-size:1.2rem;margin-bottom:6px}
+.menu-btn{display:block;padding:8px 10px;border-radius:6px;border:none;background:transparent;text-align:left;width:100%;cursor:pointer;margin-bottom:6px}
+.sidebar-foot{position:absolute;bottom:16px;left:16px;right:16px}
+.main{flex:1;padding:18px}
+.section{display:none}
+.section.active{display:block}
+.cards{display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.card.stat{background:rgb(91, 142, 209);padding:50px;border-radius:8px;flex:1;min-width:120px;text-align:center;box-shadow:0 1px 4px rgba(2,6,23,0.04)}
+.panel{background:#fff;padding:12px;border-radius:8px;margin-top:10px}
+.notice-list{list-style:none;padding:0;margin:0}
+.notice-list li{padding:8px;border-bottom:1px dashed #eee}
+.data-table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden}
+.data-table th, .data-table td{padding:8px;border-bottom:1px solid #f3f4f6;text-align:left}
+.data-table thead th{background:#fbfdff}
+.tools{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.report-box{background:#fff;padding:12px;border-radius:8px;border:2px solid var(--accent);margin-top:12px}
+.hidden{display:none}
+
+/* small screens */
+@media(max-width:880px){
+  .app-grid{flex-direction:column}
+  .sidebar{width:100%;position:relative;border-right:none;border-bottom:1px solid #f0f6ff}
+  .sidebar-foot{position:static;margin-top:12px}
+}
+.forgot-pass {
+  margin-top: 10px;
+}
+
+.forgot-pass a {
+  color: #2575fc;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.forgot-pass a:hover {
+  text-decoration: underline;
+}
+
+#calendar {
+  background: #f0f0f0;
+  padding: 10px;
+  border-radius: 10px;
+  width: 50%;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.calendar-header button {
+  background-color: #2575fc;
+  border: none;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.calendar-header button:hover {
+  opacity: 0.8;
+}
+
+.calendar-body {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.calendar-body div {
+  padding: 10px;
+  text-align: center;
+  border-radius: 5px;
+}
+
+.calendar-body .today {
+  background-color: #6a11cb;
+  color: #fff;
+}
+
+.calendar-body .header-day {
+  font-weight: bold;
+  background: #2575fc;
+  color: #fff;
+}
+.report-container {
+  max-width: 500px;
+  margin: 50px auto;
+  background: #f0f0f0;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.report-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+input {
+  display: block;
+  width: 90%;
+  margin: 10px auto;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  margin: 10px 5px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+button.primary {
+  background: linear-gradient(to right, #6a11cb, #2575fc);
+  color: #fff;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+.report-card {
+  background: #fff;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.report-card h3 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.hidden {
+  display: none;
+}

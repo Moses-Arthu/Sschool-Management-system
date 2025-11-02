@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>School Management System — Multi-user (Frontend)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ===== LOGIN / REGISTER ===== -->
+    <div id="loginView" class="card center">
+      <h2>School Management — Login</h2>
+      <div class="small-info">Demo accounts: <strong>admin/12345</strong>, <strong>teacher1/teach123</strong>, <strong>student1/std123</strong></div>
+
+      <form id="loginForm" class="form">
+        <input id="loginUser" placeholder="username" required>
+        <input id="loginPass" type="password" placeholder="password" required>
+        <select id="loginRole">
+          <option value="admin">Admin</option>
+          <option value="teacher">Teacher</option>
+        </select>
+        <div class="forgot-pass">
+  <a href="#" id="forgotPassLink">Forgot Password?</a>
+</div>
+
+
+        <button type="submit" class="btn primary">Login</button>
+      </form>
+
+      <div class="divider">OR</div>
+
+      <button id="openRegister" class="btn">Register (demo: creates teacher/student)</button>
+      <div class="muted">This is a client-side demo app. For real deployments use a backend and secure auth.</div>
+    </div>
+
+    <!-- ===== DASHBOARD (hidden until login) ===== -->
+    <div id="dashboardView" class="app-grid hidden">
+      <aside class="sidebar">
+        <div class="brand">SCHOOL MANAGEMENT SYSTEM</div>
+        <div id="currentUser" class="muted"></div>
+        <nav id="menu">
+          <!-- menu buttons rendered by JS according to role -->
+        </nav>
+
+        <div class="sidebar-foot">
+          <button id="exportData" class="btn small">Export JSON</button>
+          <button id="importDataBtn" class="btn small">Import JSON</button>
+          <input id="importFile" type="file" accept="application/json" style="display:none">
+          <button id="logoutBtn" class="btn danger small">Logout</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <!-- SECTION: Dashboard summary -->
+        <section id="sec-dashboard" class="section active">
+          <h2>Dashboard</h2>
+          <div class="cards">
+            <div class="card stat"><strong id="statStudents">0</strong><span>Students</span></div>
+            <div class="card stat"><strong id="statTeachers">0</strong><span>Teachers</span></div>
+            <div class="card stat"><strong id="statClasses">0</strong><span>Classes</span></div>
+            <div class="card stat"><strong id="statExams">0</strong><span>Exams</span></div>
+          </div>
+
+          <div class="panel">
+            <h3>Recent Notices</h3>
+            <ul id="noticeList" class="notice-list"></ul>
+          </div>
+          <div class="panel">
+  <h3>Calendar</h3>
+  <div id="calendar">
+    <div class="calendar-header">
+      <button id="prevMonth">&lt;</button>
+      <span id="monthYear"></span>
+      <button id="nextMonth">&gt;</button>
+    </div>
+    <div class="calendar-body" id="calendarBody"></div>
+  </div>
+</div>
+
+        </section>
+
+        <!-- SECTION: Users (Admin only) -->
+        <section id="sec-users" class="section hidden">
+          <h2>Users (admin)</h2>
+          <form id="userForm" class="form-inline">
+            <input id="uUsername" placeholder="username" required>
+            <input id="uPassword" placeholder="password" required>
+            <select id="uRole">
+              <option value="admin">Admin</option>
+              <option value="teacher">Teacher</option>
+            </select>
+            <button type="submit" class="btn">Add User</button>
+          </form>
+
+          <table class="data-table" id="usersTable">
+            <thead><tr><th>#</th><th>Username</th><th>Role</th><th>Actions</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <!-- SECTION: Students -->
+        <section id="sec-students" class="section hidden">
+          <h2>Students</h2>
+          <form id="stuForm" class="form-inline">
+            <input id="stuName" placeholder="Full name" required>
+            <input id="stuReg" placeholder="Reg / Roll no">
+            <input id="stuClass" placeholder="Class e.g. Form1A">
+            <input id="stuParent" placeholder="Parent contact">
+            <button type="submit" class="btn">Add Student</button>
+          </form>
+
+          <div class="tools">
+            <input id="searchStudents" placeholder="Search students...">
+            <button id="exportStudents" class="btn small">Export CSV</button>
+          </div>
+
+          <table class="data-table" id="studentsTable">
+            <thead><tr><th>#</th><th>Name</th><th>Reg</th><th>Class</th><th>Parent</th><th>Actions</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <!-- SECTION: Teachers -->
+        <section id="sec-teachers" class="section hidden">
+          <h2>Teachers</h2>
+          <form id="teacherForm" class="form-inline">
+            <input id="tName" placeholder="Full name" required>
+            <input id="tStaff" placeholder="Staff no">
+            <input id="tSubjects" placeholder="Subjects (comma separated)">
+            <button type="submit" class="btn">Add Teacher</button>
+          </form>
+
+          <table class="data-table" id="teachersTable">
+            <thead><tr><th>#</th><th>Name</th><th>Staff</th><th>Subjects</th><th>Actions</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <!-- SECTION: Classes -->
+        <section id="sec-classes" class="section hidden">
+          <h2>Classes</h2>
+          <form id="classForm" class="form-inline">
+            <input id="cName" placeholder="Class name e.g. Form1A" required>
+            <input id="cTeacher" placeholder="Class teacher staff no">
+            <button type="submit" class="btn">Add Class</button>
+          </form>
+
+          <table class="data-table" id="classesTable">
+            <thead><tr><th>#</th><th>Class</th><th>Teacher</th><th>#Students</th><th>Actions</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <!-- SECTION: Attendance -->
+        <section id="sec-attendance" class="section hidden">
+          <h2>Attendance</h2>
+          <div class="form-inline">
+            <select id="attClassSelect"></select>
+            <input id="attDate" type="date">
+            <button id="loadAttendance" class="btn">Load</button>
+          </div>
+          <div id="attendanceArea"></div>
+        </section>
+
+        <!-- SECTION: Exams & Enter Marks -->
+        <section id="sec-exams" class="section hidden">
+            
+          <h2>Exams & Results</h2>
+          <form id="examForm" class="form-inline">
+            <input id="examName" placeholder="Exam name e.g. Term1-2025" required>
+            <input id="examClass" placeholder="Class (target) e.g. Form1A" required>
+            <input id="examSubjects" placeholder="Subjects comma-separated (Math,English,...)">
+            <button type="submit" class="btn">Create Exam</button>
+          </form>
+
+          <div id="examsList"></div>
+
+          <div id="marksPanel" class="panel hidden">
+            <h3 id="marksExamTitle"></h3>
+            <div id="marksArea"></div>
+            <button id="saveMarks" class="btn">Save Marks</button>
+          </div>
+        </section>
+
+        <!-- SECTION: Report card generator -->
+        <section id="sec-report" class="section hidden">
+          <h2>Report Card</h2>
+
+
+          <div class="form-inline">
+            <select id="reportStudent"></select>
+            <select id="reportExam"></select>
+            <button id="generateReport" class="btn">Generate</button>
+          </div>
+          <div id="reportBox" class="report-box hidden"></div>
+        </section>
+
+        <!-- SECTION: Messages / Notices -->
+        <section id="sec-messages" class="section hidden">
+          <h2>Notices</h2>
+          <form id="noticeForm" class="form-inline">
+            <input id="noticeTitle" placeholder="Title" required>
+            <input id="noticeText" placeholder="Short message" required>
+            <button class="btn">Post Notice</button>
+          </form>
+          <ul id="noticeAdmin" class="notice-list"></ul>
+        </section>
+
+        <!-- SECTION: Settings -->
+        <section id="sec-settings" class="section hidden">
+          <h2>Settings & Backup</h2>
+          <button id="resetBtn" class="btn danger">Reset All Data (clear localStorage)</button>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
